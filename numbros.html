@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HolaGo - Los números</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+body {
+    background: #F8FAFC;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.banner {
+    background: #DFEBFF;
+    padding: 35px 20px;
+    border-radius: 22px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.banner h1 {
+    color: #192A40;
+    font-size: 35px;
+}
+
+.banner span {
+    color: #E53935;
+    font-weight: bold;
+}
+
+.numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+    direction: ltr;
+}
+
+.number-card {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.number-card h3 {
+    font-size: 42px;
+    color: #E53935;
+    margin: 5px;
+}
+
+.number-card p {
+    font-size: 17px;
+    font-weight: bold;
+    color: #192A40;
+}
+
+.audio {
+    background: #FFC928;
+    color: #192A40;
+    margin-top: 10px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 30px 0;
+}
+
+.example {
+    background: #FFF6E2;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.example strong {
+    color: #192A40;
+    font-size: 20px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filters button {
+    background: #192A40;
+    color: white;
+}
+
+.filters button.selected {
+    background: #E53935;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.answer {
+    background: #F1F5F9;
+    color: #192A40;
+    border: 2px solid transparent;
+}
+
+.answer.correct {
+    background: #DDF5E8;
+    color: #166534;
+    border-color: #219653;
+}
+
+.answer.wrong {
+    background: #FFE4E3;
+    color: #B91C1C;
+    border-color: #E53935;
+}
+
+.progress-track {
+    height: 12px;
+    background: #E5E7EB;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #219653;
+    width: 0%;
+    transition: 0.3s;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.back {
+    color: #E53935;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+input {
+    padding: 12px;
+    border: 2px solid #E5E7EB;
+    border-radius: 10px;
+    font-size: 18px;
+    width: 120px;
+}
+
+#number-result {
+    font-size: 25px;
+    color: #E53935;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html">
+        <img src="../images/logo.png" class="logo" alt="HolaGo">
+    </a>
+
+    <nav>
+        <a href="../index.html">الرئيسية</a>
+        <a href="../index.html#courses">الدروس</a>
+    </nav>
+</header>
+
+<main class="lesson-container">
+
+    <a href="../index.html#courses" class="back">
+        → الرجوع للدروس
+    </a>
+
+    <div class="banner">
+        <span>A1 | LECCIÓN 03</span>
+        <div style="font-size:65px">🔢</div>
+        <h1>Los números</h1>
+        <h2>الأرقام بالإسبانية</h2>
+        <p>تعلم الأرقام من 0 حتى 100 بطريقة سهلة.</p>
+    </div>
+
+    <p id="progress-text"></p>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <h2>📚 تعلم الأرقام</h2>
+
+    <div class="filters">
+
+        <button class="selected"
+            onclick="showNumbers(0,10,this)">0 - 10</button>
+
+        <button onclick="showNumbers(11,20,this)">11 - 20</button>
+
+        <button onclick="showNumbers(21,30,this)">21 - 30</button>
+
+        <button onclick="showNumbers(31,50,this)">31 - 50</button>
+
+        <button onclick="showNumbers(51,100,this)">51 - 100</button>
+
+    </div>
+
+    <p id="audio-status" role="status"></p>
+
+    <div class="numbers-grid" id="numbers"></div>
+
+    <div class="panel">
+
+        <h2>🔍 تعلم أي رقم</h2>
+
+        <p>كتب شي رقم من 0 حتى 100 وسمع النطق ديالو.</p>
+
+        <input type="number" id="number-input"
+               min="0" max="100" value="25">
+
+        <button onclick="translateNumber()">ترجمة</button>
+
+        <div id="number-result"></div>
+
+        <button class="audio" onclick="speakInput()">
+            🔊 استمع
+        </button>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>🎂 العمر - La edad</h2>
+
+        <div class="example">
+            <strong>¿Cuántos años tienes?</strong>
+            <p>شحال فعمرك؟</p>
+            <button class="audio"
+                onclick="speak('¿Cuántos años tienes?')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>Tengo veinticinco años.</strong>
+            <p>عندي 25 عام.</p>
+            <button class="audio"
+                onclick="speak('Tengo veinticinco años')">
+                🔊 استمع
+            </button>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>💶 الأثمنة - Los precios</h2>
+
+        <div class="example">
+            <strong>¿Cuánto cuesta?</strong>
+            <p>بشحال هادا؟</p>
+            <button class="audio"
+                onclick="speak('¿Cuánto cuesta?')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>Cuesta veinte euros.</strong>
+            <p>الثمن ديالو 20 أورو.</p>
+            <button class="audio"
+                onclick="speak('Cuesta veinte euros')">
+                🔊 استمع
+            </button>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>📱 رقم الهاتف - El teléfono</h2>
+
+        <div class="example">
+            <strong>¿Cuál es tu número de teléfono?</strong>
+            <p>شنو هو رقم الهاتف ديالك؟</p>
+            <button class="audio"
+                onclick="speak('¿Cuál es tu número de teléfono?')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>Mi número es...</strong>
+            <p>الرقم ديالي هو...</p>
+            <p dir="ltr">612 345 678</p>
+
+            <button class="audio"
+                onclick="speak('Seis, uno, dos, tres, cuatro, cinco, seis, siete, ocho')">
+                🔊 استمع للرقم
+            </button>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>📝 اختبر المعلومات ديالك</h2>
+
+        <p id="question-number"></p>
+
+        <h3 id="question"></h3>
+
+        <div class="answers" id="answers"></div>
+
+        <p id="feedback" role="status"></p>
+
+        <button id="next" onclick="nextQuestion()" disabled>
+            السؤال التالي
+        </button>
+
+    </div>
+
+    <div class="navigation">
+
+        <a href="saludos.html" class="btn">
+            الدرس السابق
+        </a>
+
+        <a href="../index.html#courses" class="btn">
+            جميع الدروس
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    <h2>HolaGo</h2>
+    <p>Tu español, paso a paso.</p>
+    <p>© 2026 HolaGo</p>
+</footer>
+
+<script>
+
+const basic = [
+    "cero","uno","dos","tres","cuatro",
+    "cinco","seis","siete","ocho","nueve",
+    "diez","once","doce","trece","catorce",
+    "quince","dieciséis","diecisiete",
+    "dieciocho","diecinueve","veinte",
+    "veintiuno","veintidós","veintitrés",
+    "veinticuatro","veinticinco","veintiséis",
+    "veintisiete","veintiocho","veintinueve"
+];
+
+const tens = {
+    30:"treinta",
+    40:"cuarenta",
+    50:"cincuenta",
+    60:"sesenta",
+    70:"setenta",
+    80:"ochenta",
+    90:"noventa"
+};
+
+function numberToSpanish(n) {
+
+    if (!Number.isInteger(n) || n < 0 || n > 100)
+        return "";
+
+    if (n < 30) return basic[n];
+
+    if (n === 100) return "cien";
+
+    const ten = Math.floor(n / 10) * 10;
+    const unit = n % 10;
+
+    return unit === 0
+        ? tens[ten]
+        : tens[ten] + " y " + basic[unit];
+
+}
+
+function showNumbers(start,end,button) {
+
+    const grid = document.getElementById("numbers");
+
+    grid.innerHTML = "";
+
+    for(let i = start; i <= end; i++) {
+
+        const card = document.createElement("article");
+
+        card.className = "number-card";
+
+        card.innerHTML = `
+            <h3>${i}</h3>
+            <p>${numberToSpanish(i)}</p>
+            <button class="audio"
+                onclick="speak('${numberToSpanish(i)}')">
+                🔊
+            </button>
+        `;
+
+        grid.appendChild(card);
+
+    }
+
+    if(button) {
+
+        document.querySelectorAll(".filters button")
+            .forEach(b => b.classList.remove("selected"));
+
+        button.classList.add("selected");
+
+    }
+
+}
+
+function speak(text) {
+
+    const status = document.getElementById("audio-status");
+
+    if (!("speechSynthesis" in window)) {
+        status.textContent = "الصوت غير مدعوم.";
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const audio = new SpeechSynthesisUtterance(text);
+
+    audio.lang = "es-ES";
+    audio.rate = 0.8;
+
+    const voices = speechSynthesis.getVoices();
+
+    const voice =
+        voices.find(v => v.lang === "es-ES") ||
+        voices.find(v => v.lang.startsWith("es"));
+
+    if (voice) audio.voice = voice;
+
+    status.textContent = "";
+
+    audio.onerror = () => {
+        status.textContent = "الصوت غير متاح فهاد المتصفح.";
+    };
+
+    speechSynthesis.speak(audio);
+
+}
+
+function translateNumber() {
+
+    const input = document.getElementById("number-input");
+
+    const n = input.valueAsNumber;
+
+    const word = numberToSpanish(n);
+
+    document.getElementById("number-result").textContent =
+        word || "دخل رقم صحيح بين 0 و100";
+
+    return word;
+
+}
+
+function speakInput() {
+
+    const word = translateNumber();
+
+    if(word) speak(word);
+
+}
+
+const questions = [
+
+    {
+        q:"كيفاش كنقولو 5 بالإسبانية؟",
+        a:["Tres","Cinco","Siete"],
+        c:1
+    },
+
+    {
+        q:"شنو هو الرقم ديال Diez؟",
+        a:["10","12","20"],
+        c:0
+    },
+
+    {
+        q:"شنو هو الرقم ديال Veinte؟",
+        a:["12","30","20"],
+        c:2
+    },
+
+    {
+        q:"كيفاش كنقولو 25؟",
+        a:["Veinticinco","Cincuenta","Quince"],
+        c:0
+    },
+
+    {
+        q:"شنو هو الرقم ديال Treinta y dos؟",
+        a:["23","32","42"],
+        c:1
+    },
+
+    {
+        q:"كيفاش كنقولو 50؟",
+        a:["Quince","Cinco","Cincuenta"],
+        c:2
+    },
+
+    {
+        q:"شنو المعنى ديال Tengo veinte años؟",
+        a:["عندي 20 عام","عندي 20 أورو","عندي 30 عام"],
+        c:0
+    },
+
+    {
+        q:"كيفاش كتسول على الثمن؟",
+        a:["¿Cómo estás?","¿Cuánto cuesta?","¿Cómo te llamas?"],
+        c:1
+    },
+
+    {
+        q:"كيفاش كنقولو 99؟",
+        a:["Noventa","Noventa y nueve","Nueve"],
+        c:1
+    },
+
+    {
+        q:"كيفاش كنقولو 100؟",
+        a:["Cien","Diez","Sesenta"],
+        c:0
+    }
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let finished = false;
+let bestScore = 0;
+
+try {
+    bestScore = Number(
+        localStorage.getItem("holago_numbers_score") || 0
+    );
+} catch(e) {}
+
+function updateProgress() {
+
+    const percent = Math.round(
+        bestScore / questions.length * 100
+    );
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+
+    document.getElementById("progress-text").textContent =
+        "أفضل نتيجة فالتمرين: " + percent + "%";
+
+}
+
+function showQuestion() {
+
+    answered = false;
+
+    const question = questions[current];
+
+    document.getElementById("question-number").textContent =
+        "السؤال " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("question").textContent =
+        question.q;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("next").disabled = true;
+
+    const answers = document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    question.a.forEach((answer,index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index,button);
+
+        answers.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(index,button) {
+
+    if(answered) return;
+
+    answered = true;
+
+    const correct = questions[current].c;
+
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(b => b.disabled = true);
+
+    if(index === correct) {
+
+        score++;
+
+        button.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "¡Muy bien! 🎉 جواب صحيح";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        buttons[correct].classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "شوف الجواب الصحيح باللون الأخضر.";
+
+    }
+
+    document.getElementById("next").disabled = false;
+
+}
+
+function nextQuestion() {
+
+    if(finished) {
+        restartQuiz();
+        return;
+    }
+
+    if(!answered) return;
+
+    current++;
+
+    if(current < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        finished = true;
+
+        document.getElementById("question-number").textContent =
+            "النتيجة النهائية";
+
+        document.getElementById("question").textContent =
+            "🏆 " + score + " / " + questions.length;
+
+        document.getElementById("answers").innerHTML = "";
+
+        document.getElementById("feedback").textContent =
+            "¡Buen trabajo! كمل التعلم";
+
+        bestScore = Math.max(bestScore,score);
+
+        try {
+            localStorage.setItem(
+                "holago_numbers_score",bestScore
+            );
+        } catch(e) {}
+
+        updateProgress();
+
+        document.getElementById("next").textContent =
+            "إعادة التمرين";
+
+    }
+
+}
+
+function restartQuiz() {
+
+    current = 0;
+    score = 0;
+    finished = false;
+
+    document.getElementById("next").textContent =
+        "السؤال التالي";
+
+    showQuestion();
+
+}
+
+showNumbers(0,10);
+translateNumber();
+updateProgress();
+showQuestion();
+
+</script>
+
+</body>
+</html>

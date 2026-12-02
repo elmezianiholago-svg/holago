@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HolaGo - El alfabeto</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+.lesson-container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.lesson-header {
+    background: #FFF6E2;
+    border-radius: 20px;
+    padding: 35px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.lesson-header h1 {
+    color: #192A40;
+    font-size: 32px;
+}
+
+.lesson-header p {
+    margin-top: 10px;
+}
+
+.lesson-label {
+    color: #E53935;
+    font-weight: bold;
+}
+
+.alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(65px, 1fr));
+    gap: 10px;
+    direction: ltr;
+    margin: 25px 0;
+}
+
+.letter-btn {
+    background: white;
+    color: #192A40;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 15px 5px;
+    font-size: 25px;
+}
+
+.letter-btn:hover,
+.letter-btn.selected {
+    background: #E53935;
+    color: white;
+    border-color: #E53935;
+}
+
+.letter-btn.learned:not(.selected) {
+    border-color: #219653;
+    background: #E8F8EE;
+}
+
+.letter-card {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #E5E7EB;
+    text-align: center;
+    padding: 30px;
+}
+
+.big-letter {
+    font-size: 85px;
+    font-weight: bold;
+    color: #E53935;
+    line-height: 1.2;
+}
+
+.word-image {
+    font-size: 85px;
+    margin: 15px 0;
+}
+
+.spanish-word {
+    font-size: 32px;
+    font-weight: bold;
+    color: #192A40;
+}
+
+.translation {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.pronunciation {
+    color: #64748B;
+    margin-bottom: 20px;
+}
+
+.audio-button {
+    background: #FFC928;
+    color: #192A40;
+    margin: 5px;
+}
+
+.audio-button:hover {
+    background: #EAB308;
+}
+
+.lesson-navigation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.progress-container {
+    background: #E5E7EB;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #219653;
+    transition: width 0.3s;
+}
+
+.quiz {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 35px;
+    text-align: center;
+}
+
+.quiz h2 {
+    color: #E53935;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.answer {
+    background: #F3F4F6;
+    color: #192A40;
+    border: 2px solid transparent;
+}
+
+.answer:hover {
+    background: #FFF0B3;
+}
+
+.answer.correct {
+    background: #DDF5E8;
+    color: #166534;
+    border-color: #219653;
+}
+
+.answer.wrong {
+    background: #FFE4E3;
+    color: #B91C1C;
+    border-color: #E53935;
+}
+
+#feedback {
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: 0.75;
+}
+
+.back-home {
+    display: inline-block;
+    margin: 15px 0;
+    color: #E53935;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@media(max-width:600px) {
+    .alphabet-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .lesson-header h1 {
+        font-size: 25px;
+    }
+
+    .big-letter {
+        font-size: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html">
+        <img src="../images/logo.png" class="logo" alt="HolaGo">
+    </a>
+
+    <nav>
+        <a href="../index.html">الرئيسية</a>
+        <a href="../index.html#courses">الدروس</a>
+    </nav>
+</header>
+
+<main class="lesson-container">
+
+    <a href="../index.html#courses" class="back-home">
+        → الرجوع للدروس
+    </a>
+
+    <section class="lesson-header">
+        <span class="lesson-label">A1 | LECCIÓN 01</span>
+
+        <h1>El alfabeto español</h1>
+
+        <h2>الحروف الأبجدية الإسبانية</h2>
+
+        <p>
+            اللغة الإسبانية فيها 27 حرف.
+            اختار الحرف، سمع النطق ديالو وتعلم كلمة جديدة.
+        </p>
+    </section>
+
+    <p id="progress-text">التقدم ديالك: 0 / 27</p>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div class="alphabet-grid" id="alphabet"></div>
+
+    <div class="letter-card">
+
+        <div class="big-letter" id="letter">A</div>
+
+        <div class="word-image" id="word-image">✈️</div>
+
+        <div class="spanish-word" id="word">Avión</div>
+
+        <div class="translation" id="translation">طائرة</div>
+
+        <div class="pronunciation" id="pronunciation"></div>
+
+        <button class="audio-button" onclick="speakLetter()">
+            🔊 نطق الحرف
+        </button>
+
+        <button class="audio-button" onclick="speakWord()">
+            🔊 نطق الكلمة
+        </button>
+
+        <button onclick="markLearned()">
+            ✓ تعلمت هاد الحرف
+        </button>
+
+        <p id="audio-status" role="status"></p>
+
+    </div>
+
+    <div class="lesson-navigation">
+
+        <button onclick="previousLetter()">الحرف السابق</button>
+
+        <button onclick="nextLetter()">الحرف التالي</button>
+
+    </div>
+
+    <section class="quiz">
+
+        <h2>📝 اختبر المعلومات ديالك</h2>
+
+        <p id="question-number"></p>
+
+        <h3 id="question"></h3>
+
+        <div class="answers" id="answers"></div>
+
+        <p id="feedback" role="status"></p>
+
+        <button id="next-question" onclick="nextQuestion()" disabled>
+            السؤال التالي
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    <h2>HolaGo</h2>
+    <p>Tu español, paso a paso.</p>
+    <p>© 2026 HolaGo</p>
+</footer>
+
+<script>
+
+const alphabet = [
+    ["A","a","Avión","طائرة","أبيون","✈️"],
+    ["B","be","Barco","قارب","باركو","🚢"],
+    ["C","ce","Casa","منزل","كاسا","🏠"],
+    ["D","de","Dado","حجر النرد","دادو","🎲"],
+    ["E","e","Elefante","فيل","إليفانتي","🐘"],
+    ["F","efe","Flor","زهرة","فلور","🌷"],
+    ["G","ge","Gato","قط","غاتو","🐈"],
+    ["H","hache","Hotel","فندق","أوتيل","🏨"],
+    ["I","i","Iglesia","كنيسة","إغليسيا","⛪"],
+    ["J","jota","Jardín","حديقة","خاردين","🌳"],
+    ["K","ka","Kilo","كيلوغرام","كيلو","⚖️"],
+    ["L","ele","Luna","قمر","لونا","🌙"],
+    ["M","eme","Mesa","طاولة","ميسا","🪑"],
+    ["N","ene","Nube","سحابة","نوبي","☁️"],
+    ["Ñ","eñe","Ñandú","طائر الريا","نياندو","🐦"],
+    ["O","o","Ojo","عين","أوخو","👁️"],
+    ["P","pe","Pan","خبز","بان","🍞"],
+    ["Q","cu","Queso","جبن","كيسو","🧀"],
+    ["R","erre","Rosa","وردة","روسا","🌹"],
+    ["S","ese","Sol","شمس","سول","☀️"],
+    ["T","te","Tren","قطار","ترين","🚆"],
+    ["U","u","Uva","عنب","أوبا","🍇"],
+    ["V","uve","Vaca","بقرة","باكا","🐄"],
+    ["W","uve doble","Wifi","واي فاي","ويفي","📶"],
+    ["X","equis","Xilófono","آلة موسيقية","سيلوفونو","🎵"],
+    ["Y","ye","Yate","يخت","ياتي","🛥️"],
+    ["Z","zeta","Zapato","حذاء","ثاباتو","👟"]
+];
+
+let currentLetter = 0;
+let learned = new Set();
+
+try {
+    learned = new Set(
+        JSON.parse(localStorage.getItem("holago_alphabet") || "[]")
+    );
+} catch (error) {
+    learned = new Set();
+}
+
+function renderAlphabet() {
+
+    const grid = document.getElementById("alphabet");
+
+    grid.innerHTML = "";
+
+    alphabet.forEach((item, index) => {
+
+        const button = document.createElement("button");
+
+        button.textContent = item[0];
+        button.className = "letter-btn";
+
+        if (index === currentLetter) {
+            button.classList.add("selected");
+        }
+
+        if (learned.has(item[0])) {
+            button.classList.add("learned");
+        }
+
+        button.onclick = () => showLetter(index);
+
+        grid.appendChild(button);
+
+    });
+}
+
+function showLetter(index) {
+
+    currentLetter = index;
+
+    const item = alphabet[index];
+
+    document.getElementById("letter").textContent = item[0];
+    document.getElementById("word").textContent = item[2];
+    document.getElementById("translation").textContent = item[3];
+    document.getElementById("word-image").textContent = item[5];
+
+    document.getElementById("pronunciation").textContent =
+        "النطق التقريبي: " + item[4];
+
+    renderAlphabet();
+}
+
+function speak(text) {
+
+    const status = document.getElementById("audio-status");
+
+    if (!("speechSynthesis" in window)) {
+        status.textContent = "المتصفح ديالك ما كيدعمش الصوت.";
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const voice = new SpeechSynthesisUtterance(text);
+
+    voice.lang = "es-ES";
+    voice.rate = 0.8;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const spanishVoice =
+        voices.find(v => v.lang === "es-ES") ||
+        voices.find(v => v.lang.startsWith("es"));
+
+    if (spanishVoice) {
+        voice.voice = spanishVoice;
+    }
+
+    voice.onerror = () => {
+        status.textContent = "الصوت غير متاح، جرب Google Chrome.";
+    };
+
+    status.textContent = "";
+
+    window.speechSynthesis.speak(voice);
+}
+
+function speakLetter() {
+    speak(alphabet[currentLetter][1]);
+}
+
+function speakWord() {
+    speak(alphabet[currentLetter][2]);
+}
+
+function nextLetter() {
+    showLetter((currentLetter + 1) % alphabet.length);
+}
+
+function previousLetter() {
+    showLetter(
+        (currentLetter - 1 + alphabet.length) % alphabet.length
+    );
+}
+
+function markLearned() {
+
+    learned.add(alphabet[currentLetter][0]);
+
+    try {
+        localStorage.setItem(
+            "holago_alphabet",
+            JSON.stringify([...learned])
+        );
+    } catch (error) {
+        // Continue even if storage is unavailable.
+    }
+
+    updateProgress();
+    renderAlphabet();
+}
+
+function updateProgress() {
+
+    const percent = learned.size / alphabet.length * 100;
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+
+    document.getElementById("progress-text").textContent =
+        "التقدم ديالك: " + learned.size + " / 27";
+}
+
+// التمارين
+
+const questions = [
+
+    {
+        question: "شحال من حرف كاين فالأبجدية الإسبانية؟",
+        answers: ["26", "27", "28"],
+        correct: 1
+    },
+
+    {
+        question: "شنو المعنى ديال Casa؟",
+        answers: ["سيارة", "منزل", "مدرسة"],
+        correct: 1
+    },
+
+    {
+        question: "شنو الحرف اللي ما كيتنطقش فـ Hotel؟",
+        answers: ["H", "T", "L"],
+        correct: 0
+    },
+
+    {
+        question: "كيفاش كنقولو خبز بالإسبانية؟",
+        answers: ["Sol", "Pan", "Mesa"],
+        correct: 1
+    },
+
+    {
+        question: "شنو المعنى ديال Luna؟",
+        answers: ["شمس", "زهرة", "قمر"],
+        correct: 2
+    }
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("question-number").textContent =
+        "السؤال " + (currentQuestion + 1) + " / " + questions.length;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("next-question").disabled = true;
+
+    const answers = document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        answers.appendChild(button);
+
+    });
+}
+
+function checkAnswer(index, button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[currentQuestion].correct;
+
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(b => b.disabled = true);
+
+    if (index === correct) {
+
+        score++;
+
+        button.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "¡Muy bien! 🎉 جواب صحيح";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        buttons[correct].classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "ماشي مشكل، شوف الجواب الصحيح وحاول مرة أخرى.";
+
+    }
+
+    document.getElementById("next-question").disabled = false;
+}
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        document.getElementById("question-number").textContent =
+            "النتيجة النهائية";
+
+        document.getElementById("question").textContent =
+            "🏆 " + score + " / " + questions.length;
+
+        document.getElementById("answers").innerHTML = "";
+
+        document.getElementById("feedback").textContent =
+            score === questions.length ?
+            "¡Excelente! ممتاز" :
+            "¡Buen trabajo! كمل التعلم";
+
+        const button = document.getElementById("next-question");
+
+        button.textContent = "إعادة التمرين";
+
+        button.onclick = restartQuiz;
+
+    }
+}
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    const button = document.getElementById("next-question");
+
+    button.textContent = "السؤال التالي";
+    button.onclick = nextQuestion;
+
+    showQuestion();
+}
+
+showLetter(0);
+updateProgress();
+showQuestion();
+
+</script>
+
+</body>
+</html>

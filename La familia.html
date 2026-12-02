@@ -1,0 +1,742 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HolaGo - La familia</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+
+body {
+    background: #F8FAFC;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.banner {
+    background: #DDF5E8;
+    border-radius: 22px;
+    padding: 35px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.banner h1 {
+    font-size: 35px;
+    color: #192A40;
+}
+
+.banner span {
+    color: #E53935;
+    font-weight: bold;
+}
+
+.vocabulary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.word-card {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 18px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.emoji {
+    font-size: 65px;
+}
+
+.word-card h3 {
+    color: #192A40;
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.pronunciation {
+    color: #64748B;
+    font-size: 14px;
+}
+
+.audio {
+    background: #FFC928;
+    color: #192A40;
+    margin-top: 10px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 30px 0;
+}
+
+.family-tree {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.generation {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.person {
+    background: #FFF6E2;
+    border: 1px solid #F5D78A;
+    border-radius: 15px;
+    padding: 15px;
+    min-width: 110px;
+}
+
+.person span {
+    display: block;
+    font-size: 45px;
+}
+
+.connector {
+    height: 30px;
+    width: 3px;
+    background: #94A3B8;
+    margin: auto;
+}
+
+.example {
+    background: #FFF6E2;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.example strong {
+    font-size: 20px;
+    color: #192A40;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.answer {
+    background: #F1F5F9;
+    color: #192A40;
+    border: 2px solid transparent;
+}
+
+.answer.correct {
+    background: #DDF5E8;
+    color: #166534;
+    border-color: #219653;
+}
+
+.answer.wrong {
+    background: #FFE4E3;
+    color: #B91C1C;
+    border-color: #E53935;
+}
+
+.progress-track {
+    height: 12px;
+    background: #E5E7EB;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #219653;
+    width: 0%;
+    transition: 0.3s;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.back {
+    color: #E53935;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html">
+        <img src="../images/logo.png" class="logo" alt="HolaGo">
+    </a>
+
+    <nav>
+        <a href="../index.html">الرئيسية</a>
+        <a href="../index.html#courses">الدروس</a>
+    </nav>
+</header>
+
+<main class="lesson-container">
+
+    <a href="../index.html#courses" class="back">
+        → الرجوع للدروس
+    </a>
+
+    <div class="banner">
+        <span>A1 | LECCIÓN 04</span>
+        <div style="font-size:70px">👨‍👩‍👧‍👦</div>
+        <h1>La familia</h1>
+        <h2>العائلة بالإسبانية</h2>
+        <p>تعلم كيفاش تهضر على العائلة ديالك.</p>
+    </div>
+
+    <p id="progress-text"></p>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <h2>📚 أفراد العائلة</h2>
+
+    <p id="audio-status" role="status"></p>
+
+    <div class="vocabulary-grid" id="vocabulary"></div>
+
+    <div class="panel">
+
+        <h2>🌳 El árbol genealógico</h2>
+        <p>شجرة العائلة</p>
+
+        <div class="family-tree">
+
+            <div class="generation">
+
+                <div class="person">
+                    <span>👴</span>
+                    <strong>Abuelo</strong>
+                    <p>الجد</p>
+                </div>
+
+                <div class="person">
+                    <span>👵</span>
+                    <strong>Abuela</strong>
+                    <p>الجدة</p>
+                </div>
+
+            </div>
+
+            <div class="connector"></div>
+
+            <div class="generation">
+
+                <div class="person">
+                    <span>👨</span>
+                    <strong>Padre</strong>
+                    <p>الأب</p>
+                </div>
+
+                <div class="person">
+                    <span>👩</span>
+                    <strong>Madre</strong>
+                    <p>الأم</p>
+                </div>
+
+            </div>
+
+            <div class="connector"></div>
+
+            <div class="generation">
+
+                <div class="person">
+                    <span>👦</span>
+                    <strong>Hermano</strong>
+                    <p>الأخ</p>
+                </div>
+
+                <div class="person">
+                    <span>🙋</span>
+                    <strong>Yo</strong>
+                    <p>أنا</p>
+                </div>
+
+                <div class="person">
+                    <span>👧</span>
+                    <strong>Hermana</strong>
+                    <p>الأخت</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>💡 قواعد بسيطة</h2>
+
+        <h3>Mi / Mis</h3>
+
+        <p>
+            Mi كنستعملوها مع المفرد،
+            وMis كنستعملوها مع الجمع.
+        </p>
+
+        <div class="example">
+            <strong>Mi padre</strong>
+            <p>الأب ديالي</p>
+            <button class="audio" onclick="speak('Mi padre')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>Mi madre</strong>
+            <p>الأم ديالي</p>
+            <button class="audio" onclick="speak('Mi madre')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>Mis hermanos</strong>
+            <p>الخوت ديالي</p>
+            <button class="audio" onclick="speak('Mis hermanos')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <h3>El verbo Tener</h3>
+
+        <p>Tener كيعني عندو أو كيملك.</p>
+
+        <div class="example">
+            <strong>Tengo dos hermanos.</strong>
+            <p>عندي جوج خوت.</p>
+            <button class="audio"
+                onclick="speak('Tengo dos hermanos')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>Tengo una hermana.</strong>
+            <p>عندي أخت وحدة.</p>
+            <button class="audio"
+                onclick="speak('Tengo una hermana')">
+                🔊 استمع
+            </button>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>💬 حوار تطبيقي</h2>
+
+        <div class="example">
+            <strong>¿Tienes hermanos?</strong>
+            <p>واش عندك خوت؟</p>
+            <button class="audio"
+                onclick="speak('¿Tienes hermanos?')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>Sí, tengo un hermano y una hermana.</strong>
+            <p>نعم، عندي خو وأخت.</p>
+            <button class="audio"
+                onclick="speak('Sí, tengo un hermano y una hermana')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>¿Cómo se llama tu madre?</strong>
+            <p>شنو سميت مّاك؟</p>
+            <button class="audio"
+                onclick="speak('¿Cómo se llama tu madre?')">
+                🔊 استمع
+            </button>
+        </div>
+
+        <div class="example">
+            <strong>Mi madre se llama Fatima.</strong>
+            <p>مِّي سميتها فاطمة.</p>
+            <button class="audio"
+                onclick="speak('Mi madre se llama Fátima')">
+                🔊 استمع
+            </button>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>📝 اختبر المعلومات ديالك</h2>
+
+        <p id="question-number"></p>
+
+        <h3 id="question"></h3>
+
+        <div class="answers" id="answers"></div>
+
+        <p id="feedback" role="status"></p>
+
+        <button id="next" onclick="nextQuestion()" disabled>
+            السؤال التالي
+        </button>
+
+    </div>
+
+    <div class="navigation">
+
+        <a href="numbers.html" class="btn">
+            الدرس السابق
+        </a>
+
+        <a href="../index.html#courses" class="btn">
+            جميع الدروس
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    <h2>HolaGo</h2>
+    <p>Tu español, paso a paso.</p>
+    <p>© 2026 HolaGo</p>
+</footer>
+
+<script>
+
+const vocabulary = [
+
+    ["👨‍👩‍👧‍👦","La familia","العائلة","لا فاميليا"],
+    ["👨","El padre","الأب","إل بادري"],
+    ["👩","La madre","الأم","لا مادري"],
+    ["👦","El hermano","الأخ","إل إيرمانو"],
+    ["👧","La hermana","الأخت","لا إيرمانا"],
+    ["👴","El abuelo","الجد","إل أبْويلو"],
+    ["👵","La abuela","الجدة","لا أبْويلا"],
+    ["👶","El hijo","الابن","إل إيخو"],
+    ["👧","La hija","البنت","لا إيخا"],
+    ["👨","El tío","العم / الخال","إل تيو"],
+    ["👩","La tía","العمة / الخالة","لا تيا"],
+    ["👦","El primo","ابن العم أو الخال","إل بريمو"],
+    ["👧","La prima","بنت العم أو الخال","لا بريما"],
+    ["🤵","El marido","الزوج","إل ماريدو"],
+    ["👰","La esposa","الزوجة","لا إسبوسا"],
+    ["👶","El bebé","الرضيع","إل بيبي"],
+    ["👨‍👩‍👧","Los padres","الوالدين","لوس بادريس"],
+    ["👦👧","Los hermanos","الإخوة","لوس إيرمانوس"]
+
+];
+
+const grid = document.getElementById("vocabulary");
+
+vocabulary.forEach(item => {
+
+    const card = document.createElement("article");
+
+    card.className = "word-card";
+
+    card.innerHTML = `
+        <div class="emoji">${item[0]}</div>
+        <h3 dir="ltr">${item[1]}</h3>
+        <p>${item[2]}</p>
+        <p class="pronunciation">${item[3]}</p>
+    `;
+
+    const button = document.createElement("button");
+
+    button.className = "audio";
+    button.textContent = "🔊 استمع";
+    button.onclick = () => speak(item[1]);
+
+    card.appendChild(button);
+    grid.appendChild(card);
+
+});
+
+function speak(text) {
+
+    const status = document.getElementById("audio-status");
+
+    if (!("speechSynthesis" in window)) {
+        status.textContent = "الصوت غير مدعوم.";
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const audio = new SpeechSynthesisUtterance(text);
+
+    audio.lang = "es-ES";
+    audio.rate = 0.8;
+
+    const voices = speechSynthesis.getVoices();
+
+    const voice =
+        voices.find(v => v.lang === "es-ES") ||
+        voices.find(v => v.lang.startsWith("es"));
+
+    if (voice) audio.voice = voice;
+
+    status.textContent = "";
+
+    audio.onerror = () => {
+        status.textContent = "الصوت غير متاح.";
+    };
+
+    speechSynthesis.speak(audio);
+
+}
+
+const questions = [
+
+    {
+        q:"كيفاش كنقولو الأم بالإسبانية؟",
+        a:["La hermana","La madre","La abuela"],
+        c:1
+    },
+
+    {
+        q:"شنو المعنى ديال El padre؟",
+        a:["الأب","الأخ","الجد"],
+        c:0
+    },
+
+    {
+        q:"كيفاش كنقولو الأخت؟",
+        a:["La hija","La madre","La hermana"],
+        c:2
+    },
+
+    {
+        q:"شنو المعنى ديال El abuelo؟",
+        a:["العم","الجد","الابن"],
+        c:1
+    },
+
+    {
+        q:"كيفاش كنقولو عندي جوج خوت؟",
+        a:["Tengo dos hermanos","Tengo una hermana","Mi padre"],
+        c:0
+    },
+
+    {
+        q:"شنو المعنى ديال Mi madre؟",
+        a:["أختي","جدتي","الأم ديالي"],
+        c:2
+    },
+
+    {
+        q:"كيفاش كنقولو الزوجة؟",
+        a:["La esposa","La prima","La tía"],
+        c:0
+    },
+
+    {
+        q:"شنو المعنى ديال Los padres؟",
+        a:["الأطفال","الوالدين","الأصدقاء"],
+        c:1
+    },
+
+    {
+        q:"شنو كنستعملو مع الجمع؟",
+        a:["Mi","Yo","Mis"],
+        c:2
+    },
+
+    {
+        q:"كيفاش كتسول واش عندك خوت؟",
+        a:["¿Tienes hermanos?","¿Cómo estás?","¿Cuánto cuesta?"],
+        c:0
+    }
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let finished = false;
+let bestScore = 0;
+
+try {
+    bestScore = Number(
+        localStorage.getItem("holago_family_score") || 0
+    );
+} catch(e) {}
+
+function updateProgress() {
+
+    const percent = Math.round(
+        bestScore / questions.length * 100
+    );
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+
+    document.getElementById("progress-text").textContent =
+        "أفضل نتيجة فالتمرين: " + percent + "%";
+
+}
+
+function showQuestion() {
+
+    answered = false;
+
+    const question = questions[current];
+
+    document.getElementById("question-number").textContent =
+        "السؤال " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("question").textContent =
+        question.q;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("next").disabled = true;
+
+    const answers = document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    question.a.forEach((answer,index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index,button);
+
+        answers.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(index,button) {
+
+    if(answered) return;
+
+    answered = true;
+
+    const correct = questions[current].c;
+
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(b => b.disabled = true);
+
+    if(index === correct) {
+
+        score++;
+
+        button.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "¡Muy bien! 🎉 جواب صحيح";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        buttons[correct].classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "شوف الجواب الصحيح باللون الأخضر.";
+
+    }
+
+    document.getElementById("next").disabled = false;
+
+}
+
+function nextQuestion() {
+
+    if(finished) {
+        restartQuiz();
+        return;
+    }
+
+    if(!answered) return;
+
+    current++;
+
+    if(current < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        finished = true;
+
+        document.getElementById("question-number").textContent =
+            "النتيجة النهائية";
+
+        document.getElementById("question").textContent =
+            "🏆 " + score + " / " + questions.length;
+
+        document.getElementById("answers").innerHTML = "";
+
+        document.getElementById("feedback").textContent =
+            "¡Buen trabajo! كمل التعلم";
+
+        bestScore = Math.max(bestScore,score);
+
+        try {
+            localStorage.setItem(
+                "holago_family_score",bestScore
+            );
+        } catch(e) {}
+
+        updateProgress();
+
+        document.getElementById("next").textContent =
+            "إعادة التمرين";
+
+    }
+
+}
+
+function restartQuiz() {
+
+    current = 0;
+    score = 0;
+    finished = false;
+
+    document.getElementById("next").textContent =
+        "السؤال التالي";
+
+    showQuestion();
+
+}
+
+updateProgress();
+showQuestion();
+
+</script>
+
+</body>
+</html>

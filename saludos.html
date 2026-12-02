@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HolaGo - Saludos y presentaciones</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+
+body {
+    background: #F8FAFC;
+}
+
+.lesson-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.lesson-banner {
+    background: #FFF0B3;
+    border-radius: 22px;
+    padding: 35px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lesson-banner h1 {
+    color: #192A40;
+    font-size: 32px;
+}
+
+.lesson-banner span {
+    color: #E53935;
+    font-weight: bold;
+}
+
+.vocabulary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.word-card {
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 18px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.word-card .emoji {
+    font-size: 55px;
+}
+
+.word-card h3 {
+    color: #192A40;
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.word-card p {
+    margin: 8px 0;
+}
+
+.pronunciation {
+    color: #64748B;
+    font-size: 14px;
+}
+
+.audio {
+    background: #FFC928;
+    color: #192A40;
+    margin-top: 10px;
+}
+
+.dialogue, .quiz, .grammar {
+    background: white;
+    padding: 25px;
+    border: 1px solid #E5E7EB;
+    border-radius: 20px;
+    margin: 30px 0;
+}
+
+.message {
+    padding: 15px;
+    border-radius: 15px;
+    margin: 15px 0;
+    max-width: 85%;
+}
+
+.person-a {
+    background: #FFE4E3;
+    margin-left: auto;
+}
+
+.person-b {
+    background: #FFF0B3;
+    margin-right: auto;
+}
+
+.message strong {
+    display: block;
+    color: #192A40;
+    font-size: 18px;
+}
+
+.message button {
+    background: transparent;
+    color: #192A40;
+    padding: 5px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.answer {
+    background: #F1F5F9;
+    color: #192A40;
+    border: 2px solid transparent;
+}
+
+.answer.correct {
+    background: #DDF5E8;
+    color: #166534;
+    border-color: #219653;
+}
+
+.answer.wrong {
+    background: #FFE4E3;
+    color: #B91C1C;
+    border-color: #E53935;
+}
+
+.progress-track {
+    height: 12px;
+    background: #E5E7EB;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #219653;
+    width: 0%;
+    transition: 0.3s;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.back {
+    color: #E53935;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html">
+        <img src="../images/logo.png" class="logo" alt="HolaGo">
+    </a>
+
+    <nav>
+        <a href="../index.html">الرئيسية</a>
+        <a href="../index.html#courses">الدروس</a>
+    </nav>
+</header>
+
+<main class="lesson-container">
+
+    <a href="../index.html#courses" class="back">
+        → الرجوع للدروس
+    </a>
+
+    <div class="lesson-banner">
+
+        <span>A1 | LECCIÓN 02</span>
+
+        <div style="font-size:65px">👋</div>
+
+        <h1>Saludos y presentaciones</h1>
+
+        <h2>التحية والتعارف</h2>
+
+        <p>
+            تعلم كيفاش تسلم وتقدم راسك
+            وتهضر مع الناس بالإسبانية.
+        </p>
+
+    </div>
+
+    <p id="progress-text">التقدم ديالك: 0%</p>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <h2>📚 الكلمات والجمل الأساسية</h2>
+
+    <p id="audio-status" role="status"></p>
+
+    <div class="vocabulary-grid" id="vocabulary"></div>
+
+    <div class="grammar">
+
+        <h2>💡 ملاحظات مهمة</h2>
+
+        <p>
+            <strong>¿Cómo estás?</strong><br>
+            كنستعملوها مع الأصدقاء والناس اللي كنعرفو.
+        </p>
+
+        <hr>
+
+        <p>
+            <strong>¿Cómo está usted?</strong><br>
+            كنستعملوها فالكلام الرسمي وباحترام.
+        </p>
+
+        <hr>
+
+        <p>
+            <strong>Me llamo...</strong><br>
+            كنستعملوها باش نقولو السمية ديالنا.
+        </p>
+
+        <p>
+            Me llamo Ahmed = سميتي أحمد.
+        </p>
+
+        <p>
+            Soy de Marruecos = أنا من المغرب.
+        </p>
+
+    </div>
+
+    <div class="dialogue">
+
+        <h2>💬 حوار تطبيقي</h2>
+
+        <p>تعارف بين أحمد وماريا.</p>
+
+        <div class="message person-a">
+            👨 Ahmed
+            <strong>¡Hola! ¿Cómo estás?</strong>
+            سلام! كيف دايرة؟
+            <button onclick="speak('Hola, ¿cómo estás?')">🔊</button>
+        </div>
+
+        <div class="message person-b">
+            👩 María
+            <strong>Muy bien, gracias. ¿Y tú?</strong>
+            بخير، شكراً. ونتا؟
+            <button onclick="speak('Muy bien, gracias. ¿Y tú?')">🔊</button>
+        </div>
+
+        <div class="message person-a">
+            👨 Ahmed
+            <strong>Bien. Me llamo Ahmed.</strong>
+            بخير. سميتي أحمد.
+            <button onclick="speak('Bien. Me llamo Ahmed.')">🔊</button>
+        </div>
+
+        <div class="message person-b">
+            👩 María
+            <strong>Me llamo María. ¡Mucho gusto!</strong>
+            سميتي ماريا. متشرفة بمعرفتك!
+            <button onclick="speak('Me llamo María. Mucho gusto.')">🔊</button>
+        </div>
+
+        <div class="message person-a">
+            👨 Ahmed
+            <strong>¡Igualmente! Soy de Marruecos.</strong>
+            حتى أنا! أنا من المغرب.
+            <button onclick="speak('Igualmente. Soy de Marruecos.')">🔊</button>
+        </div>
+
+        <button onclick="playDialogue()">
+            🔊 استمع للحوار كامل
+        </button>
+
+    </div>
+
+    <div class="quiz">
+
+        <h2>📝 اختبر راسك</h2>
+
+        <p id="question-number"></p>
+
+        <h3 id="question"></h3>
+
+        <div class="answers" id="answers"></div>
+
+        <p id="feedback" role="status"></p>
+
+        <button id="next" onclick="nextQuestion()" disabled>
+            السؤال التالي
+        </button>
+
+    </div>
+
+    <div class="navigation">
+
+        <a href="alphabet.html" class="btn">
+            الدرس السابق
+        </a>
+
+        <a href="../index.html#courses" class="btn">
+            جميع الدروس
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    <h2>HolaGo</h2>
+    <p>Tu español, paso a paso.</p>
+    <p>© 2026 HolaGo</p>
+</footer>
+
+<script>
+
+const vocabulary = [
+
+    ["👋","Hola","سلام","أولا"],
+    ["🌅","Buenos días","صباح الخير","بوينوس دياس"],
+    ["☀️","Buenas tardes","مساء الخير","بويناس طارديس"],
+    ["🌙","Buenas noches","مساء الخير / تصبح على خير","بويناس نوتشيس"],
+    ["😊","¿Cómo estás?","كيف داير؟","كومو إسطاس"],
+    ["👍","Muy bien","بخير بزاف","موي بيين"],
+    ["🙏","Gracias","شكراً","غراثياس"],
+    ["🤝","De nada","بلا جميل","دي نادا"],
+    ["🙋","Me llamo...","سميتي...","مي يامو"],
+    ["❓","¿Cómo te llamas?","شنو سميتك؟","كومو تي ياماس"],
+    ["🤗","Mucho gusto","متشرف بمعرفتك","موتشو غوسطو"],
+    ["🇲🇦","Soy de Marruecos","أنا من المغرب","سوي دي مارويكوس"],
+    ["🌍","¿De dónde eres?","منين نتا؟","دي دوندي إيريس"],
+    ["🙏","Por favor","عافاك","بور فابور"],
+    ["😔","Perdón","سمح ليا","بيردون"],
+    ["👋","Hasta luego","نتلاقاو من بعد","أستا لويغو"],
+    ["📅","Hasta mañana","حتى لغدا","أستا مانيانا"],
+    ["👋","Adiós","بسلامة","أديوس"]
+
+];
+
+const grid = document.getElementById("vocabulary");
+
+vocabulary.forEach(item => {
+
+    const card = document.createElement("article");
+
+    card.className = "word-card";
+
+    card.innerHTML = `
+        <div class="emoji">${item[0]}</div>
+        <h3 dir="ltr">${item[1]}</h3>
+        <p>${item[2]}</p>
+        <p class="pronunciation">${item[3]}</p>
+    `;
+
+    const button = document.createElement("button");
+
+    button.className = "audio";
+    button.textContent = "🔊 استمع";
+    button.onclick = () => speak(item[1]);
+
+    card.appendChild(button);
+    grid.appendChild(card);
+
+});
+
+function speak(text) {
+
+    const status = document.getElementById("audio-status");
+
+    if (!("speechSynthesis" in window)) {
+        status.textContent = "الصوت غير مدعوم فهاد المتصفح.";
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const audio = new SpeechSynthesisUtterance(text);
+
+    audio.lang = "es-ES";
+    audio.rate = 0.8;
+
+    const voices = speechSynthesis.getVoices();
+
+    const voice =
+        voices.find(v => v.lang === "es-ES") ||
+        voices.find(v => v.lang.startsWith("es"));
+
+    if (voice) audio.voice = voice;
+
+    status.textContent = "";
+
+    audio.onerror = () => {
+        status.textContent = "الصوت غير متاح. جرب متصفح آخر.";
+    };
+
+    speechSynthesis.speak(audio);
+
+}
+
+function playDialogue() {
+
+    speak(
+        "Hola, ¿cómo estás? " +
+        "Muy bien, gracias. ¿Y tú? " +
+        "Bien. Me llamo Ahmed. " +
+        "Me llamo María. Mucho gusto. " +
+        "Igualmente. Soy de Marruecos."
+    );
+
+}
+
+const questions = [
+
+    {
+        q: "كيفاش كنقولو صباح الخير؟",
+        a: ["Buenas noches","Buenos días","Adiós"],
+        c: 1
+    },
+
+    {
+        q: "شنو المعنى ديال Gracias؟",
+        a: ["شكراً","بسلامة","عافاك"],
+        c: 0
+    },
+
+    {
+        q: "كيفاش كتسول شي واحد على السمية ديالو؟",
+        a: ["¿Cómo estás?","¿De dónde eres?","¿Cómo te llamas?"],
+        c: 2
+    },
+
+    {
+        q: "كيفاش كنقولو أنا من المغرب؟",
+        a: ["Soy de España","Soy de Marruecos","Me llamo Marruecos"],
+        c: 1
+    },
+
+    {
+        q: "شنو المعنى ديال Hasta mañana؟",
+        a: ["حتى لغدا","صباح الخير","متشرف بمعرفتك"],
+        c: 0
+    },
+
+    {
+        q: "كيفاش كنقولو عافاك؟",
+        a: ["Perdón","Gracias","Por favor"],
+        c: 2
+    },
+
+    {
+        q: "كيفاش كنقولو سميتي أحمد؟",
+        a: ["Me llamo Ahmed","Hola Ahmed","Gracias Ahmed"],
+        c: 0
+    },
+
+    {
+        q: "شنو المعنى ديال Mucho gusto؟",
+        a: ["كيف داير؟","متشرف بمعرفتك","بسلامة"],
+        c: 1
+    }
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let finished = false;
+let bestScore = 0;
+
+try {
+    bestScore = Number(
+        localStorage.getItem("holago_saludos_score") || 0
+    );
+} catch(e) {}
+
+function updateProgress() {
+
+    const percent = Math.round(
+        bestScore / questions.length * 100
+    );
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+
+    document.getElementById("progress-text").textContent =
+        "أفضل نتيجة فالتمرين: " + percent + "%";
+
+}
+
+function showQuestion() {
+
+    answered = false;
+
+    const question = questions[current];
+
+    document.getElementById("question-number").textContent =
+        "السؤال " + (current + 1) + " / " + questions.length;
+
+    document.getElementById("question").textContent = question.q;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("next").disabled = true;
+
+    const answers = document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    question.a.forEach((answer,index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => checkAnswer(index,button);
+
+        answers.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(index,button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correct = questions[current].c;
+
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(b => b.disabled = true);
+
+    if (index === correct) {
+
+        score++;
+
+        button.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "¡Muy bien! 🎉 جواب صحيح";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        buttons[correct].classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "شوف الجواب الصحيح وحاول مرة أخرى.";
+
+    }
+
+    document.getElementById("next").disabled = false;
+
+}
+
+function nextQuestion() {
+
+    if (finished) {
+        restartQuiz();
+        return;
+    }
+
+    if (!answered) return;
+
+    current++;
+
+    if (current < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        finished = true;
+
+        document.getElementById("question-number").textContent =
+            "النتيجة النهائية";
+
+        document.getElementById("question").textContent =
+            "🏆 " + score + " / " + questions.length;
+
+        document.getElementById("answers").innerHTML = "";
+
+        document.getElementById("feedback").textContent =
+            score === questions.length
+            ? "¡Excelente! ممتاز"
+            : "¡Buen trabajo! استمر فالتعلم";
+
+        bestScore = Math.max(bestScore, score);
+
+        try {
+            localStorage.setItem(
+                "holago_saludos_score", bestScore
+            );
+        } catch(e) {}
+
+        updateProgress();
+
+        document.getElementById("next").textContent =
+            "إعادة التمرين";
+
+    }
+
+}
+
+function restartQuiz() {
+
+    current = 0;
+    score = 0;
+    finished = false;
+
+    document.getElementById("next").textContent =
+        "السؤال التالي";
+
+    showQuestion();
+
+}
+
+updateProgress();
+showQuestion();
+
+</script>
+
+</body>
+</html>
