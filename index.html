@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HolaGo | تعلم الإسبانية بالدارجة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <a href="#home">
+        <img src="images/logo.png" class="logo" alt="HolaGo">
+    </a>
+
+    <nav>
+        <a href="#home">الرئيسية</a>
+        <a href="#levels">المستويات</a>
+        <a href="#courses">الدروس</a>
+        <a href="#about">من نحن</a>
+    </nav>
+</header>
+
+<!-- الصفحة الرئيسية -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag">🇪🇸 ¡Hola! Bienvenido a HolaGo</span>
+
+        <h1>تعلم الإسبانية <span>من الصفر</span></h1>
+
+        <p>
+            تعلم اللغة الإسبانية بالدارجة المغربية،
+            بطريقة سهلة وتفاعلية، خطوة بخطوة.
+        </p>
+
+        <a href="#courses" class="btn">
+            ابدأ التعلم مجاناً
+        </a>
+
+        <p class="hero-note">
+            ✓ تعلم بالسرعة ديالك
+            ✓ دروس مجانية
+        </p>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="images/hero.svg" alt="تعلم الإسبانية">
+    </div>
+
+</section>
+
+<!-- مميزات الموقع -->
+
+<section class="features">
+
+    <div>
+        📚 دروس مبسطة
+    </div>
+
+    <div>
+        🎧 النطق والاستماع
+    </div>
+
+    <div>
+        📝 تمارين تفاعلية
+    </div>
+
+    <div>
+        📱 تعلم في أي وقت
+    </div>
+
+</section>
+
+<!-- المستويات -->
+
+<section id="levels">
+
+    <h2>اختار المستوى ديالك</h2>
+
+    <div class="cards">
+
+        <a href="#courses" class="card active">
+            <h3>A1</h3>
+            <p>المستوى المبتدئ</p>
+            <span>متاح الآن</span>
+        </a>
+
+        <div class="card">
+            <h3>A2</h3>
+            <p>المستوى الأساسي</p>
+            <span>قريباً</span>
+        </div>
+
+        <div class="card">
+            <h3>B1</h3>
+            <p>المستوى المتوسط</p>
+            <span>قريباً</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- الدروس -->
+
+<section id="courses">
+
+    <h2>دروس المستوى A1</h2>
+
+    <p class="section-description">
+        بدا الرحلة ديالك مع اللغة الإسبانية
+        من أول درس.
+    </p>
+
+    <div class="cards">
+
+        <article class="card lesson">
+
+            <div class="lesson-picture yellow">
+                <span>ABC</span>
+            </div>
+
+            <div class="lesson-body">
+                <small>LECCIÓN 01</small>
+                <h3>El alfabeto</h3>
+                <p>الحروف والنطق</p>
+                <button onclick="startLesson('El alfabeto')">
+                    ابدأ الدرس
+                </button>
+            </div>
+
+        </article>
+
+        <article class="card lesson">
+
+            <div class="lesson-picture pink">
+                <span>👋</span>
+            </div>
+
+            <div class="lesson-body">
+                <small>LECCIÓN 02</small>
+                <h3>Saludos</h3>
+                <p>التحية والتعارف</p>
+                <button onclick="startLesson('Saludos')">
+                    ابدأ الدرس
+                </button>
+            </div>
+
+        </article>
+
+        <article class="card lesson">
+
+            <div class="lesson-picture blue">
+                <span>123</span>
+            </div>
+
+            <div class="lesson-body">
+                <small>LECCIÓN 03</small>
+                <h3>Los números</h3>
+                <p>الأرقام</p>
+                <button onclick="startLesson('Los números')">
+                    ابدأ الدرس
+                </button>
+            </div>
+
+        </article>
+
+        <article class="card lesson">
+
+            <div class="lesson-picture green">
+                <span>👨‍👩‍👧</span>
+            </div>
+
+            <div class="lesson-body">
+                <small>LECCIÓN 04</small>
+                <h3>La familia</h3>
+                <p>العائلة</p>
+                <button onclick="startLesson('La familia')">
+                    ابدأ الدرس
+                </button>
+            </div>
+
+        </article>
+
+        <article class="card lesson">
+
+            <div class="lesson-picture yellow">
+                <span>📅</span>
+            </div>
+
+            <div class="lesson-body">
+                <small>LECCIÓN 05</small>
+                <h3>Los días y los meses</h3>
+                <p>الأيام والشهور</p>
+                <button onclick="startLesson('Los días y los meses')">
+                    ابدأ الدرس
+                </button>
+            </div>
+
+        </article>
+
+        <article class="card lesson">
+
+            <div class="lesson-picture pink">
+                <span>🎨</span>
+            </div>
+
+            <div class="lesson-body">
+                <small>LECCIÓN 06</small>
+                <h3>Los colores</h3>
+                <p>الألوان</p>
+                <button onclick="startLesson('Los colores')">
+                    ابدأ الدرس
+                </button>
+            </div>
+
+        </article>
+
+        <article class="card lesson">
+
+            <div class="lesson-picture green">
+                <span>🍽️</span>
+            </div>
+
+            <div class="lesson-body">
+                <small>LECCIÓN 07</small>
+                <h3>El restaurante</h3>
+                <p>في المطعم</p>
+                <button onclick="startLesson('El restaurante')">
+                    ابدأ الدرس
+                </button>
+            </div>
+
+        </article>
+
+        <article class="card lesson">
+
+            <div class="lesson-picture blue">
+                <span>🏙️</span>
+            </div>
+
+            <div class="lesson-body">
+                <small>LECCIÓN 08</small>
+                <h3>La ciudad</h3>
+                <p>المدينة والمواصلات</p>
+                <button onclick="startLesson('La ciudad')">
+                    ابدأ الدرس
+                </button>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- من نحن -->
+
+<section id="about">
+
+    <h2>علاش HolaGo؟</h2>
+
+    <p>
+        HolaGo منصة تعليمية موجهة للمغاربة،
+        الهدف ديالها هو تسهيل تعلم اللغة الإسبانية
+        بالدارجة المغربية، من المستوى المبتدئ.
+    </p>
+
+    <a href="#courses" class="btn">
+        بدا الرحلة ديالك
+    </a>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+    <h2>HolaGo</h2>
+
+    <p>Tu español, paso a paso.</p>
+
+    <p>الإسبانية معاك خطوة بخطوة</p>
+
+    <p>© 2026 HolaGo - Tous droits réservés</p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
